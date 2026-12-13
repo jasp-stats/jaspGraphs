@@ -107,7 +107,8 @@ ggMatrixPlot(
 )
 }
 \arguments{
-\item{plotList}{a list of ggplot2 objects}
+\item{plotList}{A list or matrix of ggplots or plot recipes that draw ggplots.
+Use \code{NULL} or an empty list for an empty cell.}
 
 \item{nr}{number of rows}
 
@@ -156,6 +157,9 @@ ggMatrixPlot
 }
 \details{
 This function is intended to be called with a matrix as first argument, although other input is also supported.
+Panel recipes are materialized during assembly. To defer the entire matrix,
+use \code{createJaspPlotRecipe("jaspGraphs::ggMatrixPlot", list(plotList = panels))}
+with a matrix of panel recipes and empty cells.
 }
 \examples{
 \dontrun{

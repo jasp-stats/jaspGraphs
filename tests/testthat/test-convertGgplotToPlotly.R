@@ -59,3 +59,18 @@ test_that("convertGgplotToPlotly: jaspMatrixPlot conversion preserves matrix lay
   testthat::expect_lt(length(xaxes_shared), length(xaxes))
   testthat::expect_lt(length(yaxes_shared), length(yaxes))
 })
+
+test_that("convertGgplotToPlotly preserves a matrix recipe's traces and annotations", {
+  panel <- createJaspPlotRecipe(plotQQnorm, list(residuals = seq(-2, 2, length.out = 20)))
+  labels <- c("First", "Second")
+  recipe <- createJaspPlotRecipe("jaspGraphs::ggMatrixPlot", list(
+    plotList = matrix(list(panel, NULL, panel, panel), 2L), topLabels = labels, widths = c(1, 2)
+  ))
+  drawn <- materializeJaspPlotRecipe(panel)
+  matrixPlot <- ggMatrixPlot(matrix(list(drawn, NULL, drawn, drawn), 2L), topLabels = labels, widths = c(1, 2))
+  expected <- convertGgplotToPlotly(matrixPlot, returnJSON = FALSE)
+  actual <- convertGgplotToPlotly(unserialize(serialize(recipe, NULL)), returnJSON = FALSE)
+  expect_s3_class(actual, "plotly")
+  expect_equal(actual$x$data, expected$x$data)
+  expect_equal(actual$x$layout, expected$x$layout)
+})
