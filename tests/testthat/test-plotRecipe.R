@@ -68,3 +68,33 @@ test_that("plot recipe edit options can be stored and reset", {
   reset <- plotEditing(edited, list(resetPlot = TRUE))
   expect_null(reset$editOptions)
 })
+
+test_that("matrix recipes preserve labelled layouts and empty cells on redraw", {
+  panel <- createJaspPlotRecipe(plotQQnorm, list(residuals = seq(-2, 2, length.out = 20)))
+  plots <- matrix(list(panel, NULL, list(), panel), 2L,
+                  dimnames = list(c("R1", "R2"), c("C1", "C2")))
+  recipe <- createJaspPlotRecipe(ggMatrixPlot, list(plotList = plots, widths = c(1, 2), heights = c(2, 1)))
+  expect_identical(unserialize(serialize(recipe, NULL)), recipe)
+
+  actual <- materializeJaspPlotRecipe(recipe)
+  expect_s3_class(actual, "jaspMatrixPlot")
+  drawn <- materializeJaspPlotRecipe(panel)
+  plots[] <- list(drawn, NULL, list(), drawn)
+  expected <- ggMatrixPlot(plots, widths = c(1, 2), heights = c(2, 1))
+  expect_equal(actual$plotArgs, expected$plotArgs)
+  buildPanels <- function(matrixPlot) lapply(matrixPlot$subplots, ggplot2::layer_data)
+  expect_equal(buildPanels(actual), buildPanels(expected))
+
+  plots[[1L, 1L]] <- panel
+  mixed <- ggMatrixPlot(plots, widths = c(1, 2), heights = c(2, 1))
+  expect_equal(mixed$plotArgs, expected$plotArgs)
+  expect_equal(buildPanels(mixed), buildPanels(expected))
+
+  recipe <- createJaspPlotRecipe(ggMatrixPlot, list(plotList = list(panel, NULL), layout = matrix(c(2L, 1L), 1L)))
+  actual <- materializeJaspPlotRecipe(recipe)
+  expect_identical(actual$plotArgs$names, "graph-1-2")
+  expect_error(createJaspPlotRecipe(ggMatrixPlot, list(plotList = list(drawn))),
+               "cannot contain environments or functions")
+  invalid <- createJaspPlotRecipe(stats::median, list(x = 1:3))
+  expect_error(ggMatrixPlot(matrix(list(invalid))), "Matrix panel recipes must draw ggplots")
+})

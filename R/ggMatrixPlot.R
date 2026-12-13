@@ -238,7 +238,8 @@ scaleAxesLabels <- function(scaleXYlabels, plotList) {
 }
 
 #' @title ggMatrixPlot
-#' @param plotList a list of ggplot2 objects
+#' @param plotList A list or matrix of ggplots or plot recipes that draw ggplots.
+#'   Use \code{NULL} or an empty list for an empty cell.
 #' @param layout a matrix that specifies the position of each plot, akin to the layout for base plots.
 #' @param nr number of rows
 #' @param nc number of columns
@@ -262,6 +263,9 @@ scaleAxesLabels <- function(scaleXYlabels, plotList) {
 #' @param debug create an debug plot (see examples).
 #'
 #' @details This function is intended to be called with a matrix as first argument, although other input is also supported.
+#'   Panel recipes are materialized during assembly. To defer the entire matrix,
+#'   use \code{createJaspPlotRecipe("jaspGraphs::ggMatrixPlot", list(plotList = panels))}
+#'   with a matrix of panel recipes and empty cells.
 #'
 #' @example inst/examples/ex-ggMatrixPlot.R
 #' @export
@@ -461,6 +465,15 @@ ggMatrixPlot.default <- function(plotList = NULL, nr = NULL, nc = NULL,
     dim(plotList) <- c(nr, nc)
 
   }
+
+  recipePanels <- vapply(plotList, isJaspPlotRecipe, logical(1L))
+  if (any(recipePanels)) {
+    plots <- lapply(plotList[recipePanels], materializeJaspPlotRecipe)
+    if (!all(vapply(plots, is_ggplot, logical(1L))))
+      stop2("Matrix panel recipes must draw ggplots.")
+    plotList[recipePanels] <- plots
+  }
+
   # plotList <- modifyAxesLabels(removeXYlabels, plotList)
   if (!is.null(scaleXYlabels) && !isTRUE(all.equal(scaleXYlabels, c(1,1)))) {
     plotList <- scaleAxesLabels(scaleXYlabels, plotList)
