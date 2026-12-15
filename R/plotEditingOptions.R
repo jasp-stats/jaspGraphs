@@ -77,7 +77,11 @@ getPlotEditingOptions.ggplot_built <- function(graph) {
       type     = axisTypes[["y"]],
       settings = ySettings
     ),
-    error = ErrorType$Success
+    editStatus = ErrorType$Success,
+    #Transition alias: bundles whose jaspBase still reads errorType (pre-editStatus) keep
+    #working until the bundle pins guarantee the new jaspBase. Remove together with that
+    #read once the pins have moved.
+    errorType = ErrorType$Success
   )
 
   return(out)
@@ -125,11 +129,13 @@ plotEditingOptionsError <- function(error, unexpected = FALSE) {
   if (unexpected) {
     list(
       reasonNotEditable = gettextf("Plot editing terminated unexpectedly. Fatal error in plotEditingOptions: %s To receive assistance with this problem, please report the message above at: https://jasp-stats.org/bug-reports", error),
+      editStatus = ErrorType$FatalError,
       errorType = ErrorType$FatalError
     )
   } else {
     list(
       reasonNotEditable = error,
+      editStatus = ErrorType$ValidationError,
       errorType = ErrorType$ValidationError
     )
   }
