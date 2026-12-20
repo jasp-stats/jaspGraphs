@@ -248,6 +248,11 @@ internalUpdateAxis.ScaleContinuousPosition <- function(currentAxis, newSettings)
     Manual = newSettings[["limits"]]
   )
 
+  # The editor stores positions in transformed coordinates. ggplot2 expects
+  # breaks in data units, while scale limits stay in transformed coordinates.
+  if (length(currentAxis[["breaks"]]))
+    currentAxis[["breaks"]] <- currentAxis$get_transformation()$inverse(currentAxis[["breaks"]])
+
   # TODO: see if some plot element fall outside of the new limits, i.e., currentAxis[["range"]][["range"]] is wider than user limits
 
   if (!is.null(newSettings[["expand"]])) {
