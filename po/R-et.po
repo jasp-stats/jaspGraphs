@@ -2,92 +2,102 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspGraphs 0.20.0\n"
 "POT-Creation-Date: 2025-04-26 03:23\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-22 13:51+0000\n"
+"Last-Translator: Rauno Salupere <rauno.salupere@gmail.com>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/jasp/jaspgraphs/"
+"et/>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "data | H0"
-msgstr ""
+msgstr "andmed | H0"
 
 msgid "data | H1"
-msgstr ""
+msgstr "andmed | H1"
 
 msgid "data | H-"
-msgstr ""
+msgstr "andmed | H-"
 
 msgid "data | H+"
-msgstr ""
+msgstr "andmed | H+"
 
 msgid "BF%s"
-msgstr ""
+msgstr "BF%s"
 
 msgid "log(BF%s)"
-msgstr ""
+msgstr "log(BF%s)"
 
 msgid "Density"
-msgstr ""
+msgstr "Tihedus"
 
 msgid "Median:"
-msgstr ""
+msgstr "Mediaan:"
 
 msgid "Anecdotal"
-msgstr ""
+msgstr "Anekdootlik"
 
 msgid "Moderate"
-msgstr ""
+msgstr "Mõõdukas"
 
 msgid "Strong"
-msgstr ""
+msgstr "Tugev"
 
 msgid "Very Strong"
-msgstr ""
+msgstr "Väga tugev"
 
 msgid "Extreme"
-msgstr ""
+msgstr "Äärmuslik"
 
 msgid "Evidence"
-msgstr ""
+msgstr "Tõendus"
 
 msgid "Evidence for H%s:"
-msgstr ""
+msgstr "Tõendus H%s kasuks:"
 
 msgid "Evidence for H%s"
-msgstr ""
+msgstr "Tõendus H%s kasuks"
 
 msgid "Counts"
-msgstr ""
+msgstr "Arv"
 
 msgid "Computing plotEditingOptions gave an error: %s"
-msgstr ""
+msgstr "plotEditingOptions arvutamisel tekkis viga: %s"
 
 msgid "This plot cannot be edited because it was created with qgraph instead of ggplot."
 msgstr ""
+"Seda graafikut ei saa muuta, sest see on loodud qgraphi, mitte ggploti abil."
 
 msgid "This plot cannot be edited because it consists of multiple smaller figures."
 msgstr ""
+"Seda graafikut ei saa muuta, sest see koosneb mitmest väiksemast joonisest."
 
 msgid "This plot cannot be edited because it was created with base R instead of ggplot."
 msgstr ""
+"Seda graafikut ei saa muuta, sest see on loodud baas-R-i, mitte ggploti abil."
 
 msgid "cannot create plotEditingOptions for object of class: %s."
-msgstr ""
+msgstr "klassi %s objekti jaoks ei saa plotEditingOptions luua."
 
 msgid "Converting plotEditingOptions to JSON gave an error: %s."
-msgstr ""
+msgstr "plotEditingOptions teisendamisel JSON-iks tekkis viga: %s."
 
 msgid "Plot editing terminated unexpectedly. Fatal error in plotEditingOptions: %s To receive assistance with this problem, please report the message above at: https://jasp-stats.org/bug-reports"
 msgstr ""
+"Graafiku muutmine lõppes ootamatult. Saatuslik viga funktsioonis "
+"plotEditingOptions: %s Selle probleemiga abi saamiseks teatage ülaltoodud "
+"sõnumist aadressil: https://jasp-stats.org/bug-reports"
 
 msgid "This plot cannot be edited because it uses polar coordinates (e.g., pie chart)."
 msgstr ""
+"Seda graafikut ei saa muuta, sest see kasutab polaarkoordinaate (nt "
+"sektordiagramm)."
 
 msgid "Theoretical quantiles"
-msgstr ""
+msgstr "Teoreetilised kvantiilid"
 
 msgid "Observed quantiles"
-msgstr ""
+msgstr "Vaadeldud kvantiilid"
